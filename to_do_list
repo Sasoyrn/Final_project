@@ -1,0 +1,27 @@
+#!/bin/bash
+
+FILE="todo.txt"
+
+touch $FILE
+
+while true
+do
+    echo ""
+    echo "TO DO LIST"
+    echo "1. Show tasks"
+    echo "2. Add task"
+    echo "3. Exit"
+
+    read choice
+
+    if [ "$choice" = "1" ]; then
+        cat $FILE
+    elif [ "$choice" = "2" ]; then
+        read task
+        echo "- $task" >> $FILE
+    elif [ "$choice" = "3" ]; then
+        break
+    else
+        echo "Invalid option"
+    fi
+done
